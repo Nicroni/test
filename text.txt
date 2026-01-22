@@ -1,0 +1,183 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base */
+@layer base {
+  * { @apply box-border; }
+  body { @apply m-0 bg-bg text-text font-sans; }
+}
+
+/* App shell */
+@layer components {
+  .app { @apply min-h-screen flex flex-col; }
+
+  .topbar {
+    @apply h-topbar px-[18px] flex items-center justify-between
+           bg-white/70 backdrop-blur border-b border-line;
+  }
+
+  .brand { @apply flex items-center gap-3; }
+
+  .logo {
+    @apply w-[34px] h-[34px] rounded-[10px] bg-gradient-to-br from-accent to-[#6ee7e7];
+  }
+
+  .title .h1 { @apply font-extrabold text-[18px] leading-none; }
+  .title .h2 { @apply text-[12px] text-muted mt-1; }
+
+  .actions { @apply flex items-center gap-[10px]; }
+
+  .iconBtn {
+    @apply w-[38px] h-[38px] rounded-[12px] border border-line bg-card shadow-btn cursor-pointer;
+  }
+
+  .content {
+    @apply p-[18px] grid grid-cols-content-3 gap-[18px] items-stretch;
+  }
+
+  .card {
+    @apply bg-card border border-line rounded-18 shadow-card overflow-hidden;
+  }
+
+  .cardHeader {
+    @apply py-[14px] px-4 border-b border-line flex items-center gap-[10px];
+  }
+
+  .cardTitle { @apply font-extrabold; }
+  .spacer { @apply flex-1; }
+
+  .toolbar { @apply flex gap-2; }
+
+  .toolBtn {
+    @apply w-[34px] h-[34px] rounded-[12px] border border-line bg-white cursor-pointer;
+  }
+
+  .chip, .pill {
+    @apply text-[12px] py-[6px] px-[10px] rounded-full border border-line text-muted bg-[#f2f4f7];
+  }
+
+  .pill {
+    @apply bg-accent/10 text-accent border-accent/25 font-bold;
+  }
+
+  .cardBody {
+    @apply py-[14px] px-4 flex-1 min-h-0;
+  }
+
+  .panel {
+    @apply flex flex-col min-h-0;
+  }
+
+  .canvasShell, .viewerShell {
+    @apply relative w-full rounded-14 bg-[#fafafa] border border-dashed border-gray-200 overflow-hidden;
+    /* height: clamp(360px, 62vh, 720px) */
+    height: clamp(360px, 62vh, 720px);
+  }
+
+  /* overlayBox pointer events behavior */
+  #overlayBox { pointer-events: none; }
+  #overlayBox .handle,
+  #overlayBox .tl, #overlayBox .tr, #overlayBox .bl, #overlayBox .br { pointer-events: auto; }
+
+  /* art viewport scroll constraints */
+  #artViewport { @apply overflow-auto max-h-full; }
+  #artCanvas { @apply w-full h-full block; }
+
+  /* 3D viewer */
+  #viewer3d {
+    @apply w-full overflow-hidden relative;
+    height: 640px;
+    min-height: 420px;
+  }
+
+  #viewer3d canvas {
+    @apply block w-full h-full;
+  }
+
+  /* UV tabs */
+  .uvTabs {
+    @apply flex gap-2 py-[10px] px-3 border-b border-black/5;
+  }
+  .uvTab {
+    @apply border border-black/10 bg-white py-2 px-3 rounded-full cursor-pointer font-semibold;
+  }
+  .uvTab.is-active {
+    @apply bg-teal-500 text-white border-transparent;
+  }
+
+  /* HUD */
+  .hud {
+    @apply mt-3 text-[12px] text-muted bg-[#f8fafc] border border-line rounded-[14px] p-[10px] max-h-[120px] overflow-auto;
+  }
+
+  /* overlayBox positioning + handles */
+  .overlayBox { @apply absolute inset-0 pointer-events-none; }
+  .overlayBox .handle {
+    @apply w-[14px] h-[14px] rounded-full bg-white border-2 border-black absolute pointer-events-auto;
+  }
+  .overlayBox .tl { @apply left-0 top-0 -translate-x-1/2 -translate-y-1/2; }
+  .overlayBox .tr { @apply right-0 top-0 translate-x-1/2 -translate-y-1/2; }
+  .overlayBox .bl { @apply left-0 bottom-0 -translate-x-1/2 translate-y-1/2; }
+  .overlayBox .br { @apply right-0 bottom-0 translate-x-1/2 translate-y-1/2; }
+
+  /* Tools */
+  .tools { @apply h-fit sticky top-[82px]; }
+  .fieldRow { @apply flex gap-[10px] items-center mb-3; }
+  .fieldCol { @apply flex flex-col gap-[10px] mt-3; }
+  .label { @apply text-[12px] text-muted w-[90px]; }
+
+  input[type="number"], input[type="file"] {
+    @apply w-full py-[10px] px-3 rounded-[12px] border border-line bg-white;
+  }
+
+  .check { @apply flex gap-2 items-center text-[13px] text-text; }
+
+  .miniInput {
+    @apply flex items-center gap-2 py-2 px-[10px] border border-line rounded-[12px] bg-white w-[110px];
+  }
+  .miniInput span { @apply text-[12px] text-muted; }
+  .miniInput input { @apply border-0 p-0 outline-none; }
+
+  .divider { @apply h-px bg-line my-3; }
+
+  .sectionTitle { @apply font-extrabold mb-[10px]; }
+
+  .hint { @apply text-[12px] text-muted leading-snug mt-2; }
+
+  .btn {
+    @apply py-[10px] px-3 rounded-[14px] border border-line bg-white cursor-pointer font-bold;
+  }
+  .btn.primary {
+    @apply bg-accent/15 border-accent/25 text-accent;
+  }
+  .btn.primary2 {
+    @apply bg-accent border-accent text-white;
+  }
+  .btn.ghost {
+    @apply bg-white;
+  }
+}
+
+/* Responsive */
+@layer utilities {
+  @screen xl {
+    /* >=1280px — ямар нэг тусгай өөрчлөлт шаардлагагүй */
+  }
+  @screen lg {
+    /* max-width: 1200px орчмыг @media (max-width: 1200px) гэж үзэж хэрэгжүүлнэ */
+  }
+}
+
+/* Tailwind-ийн breakpoints-оор яг адил утга гаргахын тулд custom @media ашиглав */
+@media (max-width: 1200px) {
+  .content { grid-template-columns: 1fr 1fr; }
+  .tools { position: relative; top: auto; grid-column: 1 / -1; }
+}
+
+@media (max-width: 820px) {
+  .content { grid-template-columns: 1fr; }
+  .panel { min-height: 420px; }
+  .tools { order: -1; }
+}

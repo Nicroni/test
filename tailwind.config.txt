@@ -1,0 +1,41 @@
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx,html}"
+  ],
+  theme: {
+    extend: {
+      colors: {
+        bg: "#f5f6f8",
+        card: "#ffffff",
+        text: "#101828",
+        muted: "#667085",
+        line: "#eaecf0",
+        accent: "#2aa7a7",
+        accent2: "#1f6feb",
+      },
+      borderRadius: {
+        '18': '18px',     // --radius: 18px;
+        '14': '14px',
+      },
+      boxShadow: {
+        card: "0 12px 30px rgba(16,24,40,.08)",      // --shadow
+        'btn': "0 6px 16px rgba(16,24,40,.06)",
+      },
+      gridTemplateColumns: {
+        // content layout: 1.2fr 1fr 360px
+        'content-3': '1.2fr 1fr 360px',
+      },
+      height: {
+        'viewer': '640px',
+        'viewer-min': '420px',
+        'topbar': '64px',
+        'icon-btn': '38px',
+        'tool-btn': '34px',
+      }
+    },
+  },
+  plugins: [],
+}
